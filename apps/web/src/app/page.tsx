@@ -57,7 +57,8 @@ const features = [
 
 export default function HomePage() {
   return (
-    <main className="flex-1">
+    <>
+      <main className="flex-1">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-b from-surface-50 to-white py-20 sm:py-28 lg:py-32">
         {/* Background Decor */}
@@ -362,5 +363,6 @@ export default function HomePage() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
