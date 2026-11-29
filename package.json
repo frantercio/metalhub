@@ -1,0 +1,41 @@
+{
+  "name": "metalhub",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter=web dev",
+    "dev:api": "pnpm --filter=api dev",
+    "dev:all": "turbo run dev",
+    "build": "turbo run build",
+    "build:prod": "turbo run build --filter=web --filter=api --filter=admin",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,prisma}\"",
+    "db:generate": "turbo run db:generate --filter=db",
+    "db:push": "turbo run db:push --filter=db",
+    "db:migrate": "turbo run db:migrate --filter=db",
+    "db:studio": "turbo run db:studio --filter=db",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "turbo run build && changeset publish"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0",
+    "@changesets/cli": "^2.27.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.4.0"
+}

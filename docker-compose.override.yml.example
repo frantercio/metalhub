@@ -1,0 +1,59 @@
+# Copy this file to docker-compose.override.yml and adjust as needed
+# This file is ignored by git (see .gitignore)
+
+version: '3.8'
+
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: metalhub
+      POSTGRES_PASSWORD: metalhub_dev
+      POSTGRES_DB: metalhub
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Uncomment to persist init scripts
+      # - ./init-scripts:/docker-entrypoint-initdb.d
+
+  redis:
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  meilisearch:
+    ports:
+      - "7700:7700"
+    environment:
+      MEILI_MASTER_KEY: metalhub_dev_key
+      MEILI_ENV: development
+    volumes:
+      - meilisearch_data:/meili_data
+
+  mailpit:
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    environment:
+      MP_MAX_MESSAGES: 5000
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  localstack:
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      SERVICES: s3,sqs,ses
+      DEBUG: 1
+      AWS_DEFAULT_REGION: sa-east-1
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  postgres_data:
+  redis_data:
+  meilisearch_data:
+  localstack_data:

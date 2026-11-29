@@ -1,0 +1,839 @@
+// MetalHub Database Schema
+// Prisma ORM - PostgreSQL with PostGIS extension
+// Run: pnpm db:generate && pnpm db:push
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // For PostGIS support, use: postgresql://user:pass@host:5432/db?extensions=postgis
+}
+
+enum UserRole {
+  CLIENT
+  PROFESSIONAL
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum CertType {
+  AWS_CWI
+  AWS_CWEng
+  AWS_SCWI
+  ASME_IX
+  ISO_9606
+  ISO_14732
+  NR10
+  NR33
+  NR35
+  NR13
+  PETROBRAS_QUAL
+  SHELL_QUAL
+  EQUINOR_QUAL
+  ABS_CERT
+  DNV_CERT
+  CUSTOM
+}
+
+enum WeldProcess {
+  SMAW
+  GTAW
+  GMAW
+  FCAW
+  SAW
+  PAW
+  LBW
+  EBW
+  RSW
+  RW
+  OFW
+  BRAZING
+  SOLDERING
+  CUSTOM
+}
+
+enum WeldPosition {
+  FLAT_1G
+  HORIZONTAL_2G
+  VERTICAL_3G
+  OVERHEAD_4G
+  INCLINED_5G
+  INCLINED_6G
+  RESTRICTED_R
+}
+
+enum IndustryType {
+  OIL_GAS_OFFSHORE
+  OIL_GAS_ONSHORE
+  NAVAL_SHIPBUILDING
+  STRUCTURAL_STEEL
+  PRESSURE_VESSELS
+  PIPING_PIGGING
+  AUTOMOTIVE
+  AEROSPACE
+  NUCLEAR
+  CHEMICAL_PETROCHEM
+  POWER_GENERATION
+  MINING
+  GENERAL_FABRICATION
+  MAINTENANCE_SHUTDOWN
+  ARTISTIC_ARCHITECTURAL
+}
+
+enum EquipmentType {
+  INVERTER_MMA
+  INVERTER_TIG_DC
+  INVERTER_TIG_AC_DC
+  INVERTER_MIG_MAG
+  INVERTER_MULTIPROCESS
+  SAW_TRACTOR
+  SAW_COLUMN_BOOM
+  PLASMA_CUTTER
+  PLASMA_CNC
+  LASER_WELDER
+  LASER_HYBRID
+  ROBOT_CELL
+  POSITIONER_ROTATOR
+  MANIPULATOR
+  OVEN_ELECTRODE
+  PREHEAT_INDUCTION
+  PREHEAT_RESISTANCE
+  HARDNESS_TESTER
+  FERITOSCOPE
+  XRAY_GAMMA
+  UT_PHASED_ARRAY
+  TOFD
+  CUSTOM
+}
+
+enum DocumentType {
+  RG_CPF
+  CPF_CNPJ
+  COMPROVANTE_RESIDENCIA
+  CURRICULO
+  CARTEIRA_TRABALHO
+  CERTIFICADO_CURSO
+  CERTIFICADO_SOLDADOR
+  QUALIFICACAO_EMPRESA
+  ASME_IX_PQR
+  ASME_IX_WPS
+  ART_CREA
+  NR10_CERT
+  NR33_CERT
+  NR35_CERT
+  NR13_CERT
+  PETROBRAS_HABILITACAO
+  SHELL_HABILITACAO
+  EXAME_MEDICO_ASO
+  EXAME_TOXICOLOGICO
+  SEGURO_VIDA
+  PORTFOLIO_FOTOS
+  VIDEO_APRESENTACAO
+  OUTRO
+}
+
+enum ServiceCategory {
+  TIG_WELDING
+  MIG_MAG_WELDING
+  STICK_WELDING_SMAW
+  FCAW_WELDING
+  SAW_WELDING
+  PLASMA_WELDING
+  LASER_WELDING
+  ROBOTIC_WELDING
+  BRAZING_SOLDERING
+  PIPE_FABRICATION
+  PIPE_INSTALLATION
+  PRESSURE_VESSEL_FAB
+  STRUCTURAL_STEEL_FAB
+  TANK_FABRICATION
+  HEAT_EXCHANGER_FAB
+  PIPING_SPOOL_FAB
+  CWI_INSPECTION
+  VT_INSPECTION
+  PT_MT_INSPECTION
+  UT_INSPECTION
+  RT_INSPECTION
+  TOFD_PHASED_ARRAY
+  WPS_PQR_DEVELOPMENT
+  WELDING_SUPERVISION
+  QC_QA_MANAGEMENT
+  SHUTDOWN_MAINTENANCE
+  OFFSHORE_REPAIR
+  UNDERWATER_WELDING
+  HOT_TAPPING
+  LINE_STOPPING
+  WELDING_ENGINEERING
+  METALLURGY_CONSULTING
+  FAILURE_ANALYSIS
+  MATERIAL_SELECTION
+  CORROSION_ENGINEERING
+  TRAINING_CERTIFICATION
+}
+
+enum PriceUnit {
+  HOUR
+  DAY
+  METER
+  INCH_DIAMETER_INCH
+  SPOOL
+  KG
+  PROJECT
+  NEGOTIABLE
+}
+
+enum RequestStatus {
+  DRAFT
+  PUBLISHED
+  MATCHING
+  QUOTING
+  NEGOTIATING
+  AWARDED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum RequestUrgency {
+  LOW
+  NORMAL
+  HIGH
+  EMERGENCY
+}
+
+enum QuoteStatus {
+  SENT
+  VIEWED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  DOCUMENT
+  VOICE
+  LOCATION
+  SYSTEM
+  QUOTE_ACTION
+}
+
+enum TimelineType {
+  REQUEST_CREATED
+  REQUEST_PUBLISHED
+  PRO_MATCHED
+  QUOTE_RECEIVED
+  QUOTE_VIEWED
+  QUOTE_ACCEPTED
+  QUOTE_REJECTED
+  CONTRACT_SIGNED
+  JOB_STARTED
+  MILESTONE_REACHED
+  DOCUMENT_UPLOADED
+  INSPECTION_SCHEDULED
+  INSPECTION_PASSED
+  INSPECTION_FAILED
+  JOB_COMPLETED
+  PAYMENT_RELEASED
+  REVIEW_SUBMITTED
+  DISPUTE_OPENED
+  DISPUTE_RESOLVED
+  REQUEST_CANCELLED
+}
+
+enum TransactionType {
+  COIN_PURCHASE
+  COIN_SPEND
+  COIN_REFUND
+  PAYOUT_REQUEST
+  PAYOUT_COMPLETED
+  PAYOUT_FAILED
+  PLATFORM_FEE
+  BONUS
+  REFERRAL_BONUS
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PayoutStatus {
+  REQUESTED
+  UNDER_REVIEW
+  APPROVED
+  PROCESSING
+  COMPLETED
+  FAILED
+  REJECTED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+}
+
+// ===== USERS & AUTH =====
+model User {
+  id            String             @id @default(cuid())
+  email         String             @unique
+  phone         String             @unique
+  name          String
+  role          UserRole           @default(CLIENT)
+  avatarUrl     String?
+  passwordHash  String?            @db.Text
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  lastLoginAt   DateTime?
+  isActive      Boolean            @default(true)
+  emailVerified DateTime?
+  phoneVerified DateTime?
+
+  professionalProfile ProfessionalProfile?
+  clientProfile     ClientProfile?
+
+  accounts      Account[]
+  sessions      Session[]
+  verifications Verification[]
+
+  wallet        Wallet?
+  transactions  Transaction[]
+
+  notificationPrefs NotificationPrefs?
+  pushTokens    PushToken[]
+
+  invitationsSent Invitation[] @relation("InviterInvitations")
+
+  @@index([role, isActive])
+  @@index([email])
+  @@index([phone])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  type       String
+  attempts   Int      @default(0)
+  maxAttempts Int     @default(5)
+
+  @@index([identifier, token])
+  @@index([expires])
+}
+
+// ===== PROFESSIONAL PROFILE =====
+model ProfessionalProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  cpf             String   @unique
+  rg              String?
+  cnpj            String?  @unique
+  pis             String?
+
+  address         Json
+  travelRadius    Int      @default(100)
+  availableForTravel Boolean @default(true)
+  offshoreAvailable Boolean @default(false)
+  internationalAvailable Boolean @default(false)
+
+  headline        String
+  bio             String   @db.Text
+  profileVideoUrl String?
+  portfolioImages String[]
+
+  rating          Float    @default(0)
+  reviewsCount    Int      @default(0)
+  completedJobs   Int      @default(0)
+  responseTimeAvg Int      @default(0)
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt      DateTime?
+  verifiedBy      String?
+  isAvailable     Boolean  @default(true)
+  availabilityNote String?
+  lastActiveAt    DateTime?
+
+  certifications  ProfessionalCertification[]
+  processes       ProfessionalProcess[]
+  materials       ProfessionalMaterial[]
+  positions       ProfessionalPosition[]
+  industries      ProfessionalIndustry[]
+  equipment       ProfessionalEquipment[]
+  documents       ProfessionalDocument[]
+  services        Service[]
+  reviews         Review[] @relation("ProfessionalReviews")
+
+  @@index([verificationStatus, isAvailable])
+  @@index([rating])
+  @@index([completedJobs])
+}
+
+model ClientProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName   String?
+  cnpj          String?  @unique
+  industry      String?
+  companySize   String?
+  address       Json
+  purchasingVolume String?
+  preferences   Json     @default("{}")
+  requests      ServiceRequest[]
+  reviews       Review[] @relation("ClientReviews")
+}
+
+// ===== CERTIFICATIONS =====
+model ProfessionalCertification {
+  id          String   @id @default(cuid())
+  profileId   String
+  profile     ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type        CertType
+  certNumber  String?
+  issuedBy    String
+  issuedAt    DateTime
+  expiresAt   DateTime?
+  scope       String?
+  documentUrl String?
+  verified    Boolean  @default(false)
+  verifiedAt  DateTime?
+  verifiedBy  String?
+
+  @@unique([profileId, type, certNumber])
+  @@index([type, verified])
+  @@index([expiresAt])
+}
+
+model ProfessionalProcess {
+  id          String     @id @default(cuid())
+  profileId   String
+  profile     ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  process     WeldProcess
+  level       Int        @default(1)
+  yearsExp    Int        @default(0)
+  materials   String[]
+  positions   WeldPosition[]
+  thicknesses String[]
+  certified   Boolean    @default(false)
+  wpsNumbers  String[]
+
+  @@unique([profileId, process])
+  @@index([process, certified])
+}
+
+model ProfessionalMaterial {
+  id            String @id @default(cuid())
+  profileId     String
+  profile       ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  materialGroup String
+  grades        String[]
+  thicknessRange String
+  certified     Boolean @default(false)
+
+  @@unique([profileId, materialGroup])
+}
+
+model ProfessionalIndustry {
+  id          String @id @default(cuid())
+  profileId   String
+  profile     ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  industry    IndustryType
+  yearsExp    Int    @default(0)
+  projects    String[]
+
+  @@unique([profileId, industry])
+  @@index([industry])
+}
+
+model ProfessionalEquipment {
+  id          String @id @default(cuid())
+  profileId   String
+  profile     ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  equipment   EquipmentType
+  brand       String?
+  model       String?
+  specs       Json?
+  owned       Boolean @default(true)
+
+  @@unique([profileId, equipment, brand, model])
+}
+
+model ProfessionalDocument {
+  id          String @id @default(cuid())
+  profileId   String
+  profile     ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type        DocumentType
+  fileUrl     String
+  fileName    String
+  mimeType    String
+  size        Int
+  expiresAt   DateTime?
+  verified    Boolean @default(false)
+  verifiedAt  DateTime?
+  verifiedBy  String?
+  uploadedAt  DateTime @default(now())
+
+  @@index([profileId, type])
+  @@index([expiresAt])
+}
+
+model ProfessionalPosition {
+  id        String @id @default(cuid())
+  profileId String
+  profile   ProfessionalProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  position  WeldPosition
+  certified Boolean @default(false)
+  processes WeldProcess[]
+
+  @@unique([profileId, position])
+}
+
+// ===== SERVICES & MATCHMAKING =====
+model Service {
+  id              String         @id @default(cuid())
+  professionalId  String
+  professional    ProfessionalProfile @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  category        ServiceCategory
+  title           String
+  description     String         @db.Text
+  processes       WeldProcess[]
+  materials       String[]
+  positions       WeldPosition[]
+  thicknessMin    Float?
+  thicknessMax    Float?
+  diameterMin     Float?
+  diameterMax     Float?
+  basePrice       Decimal        @db.Decimal(10, 2)
+  priceUnit       PriceUnit      @default(DAY)
+  minJobValue     Decimal        @db.Decimal(10, 2)
+  serviceRadius   Int            @default(200)
+  remoteAllowed   Boolean        @default(false)
+  requiredCerts   CertType[]
+  requiredDocs    DocumentType[]
+  isActive        Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  requests        ServiceRequest[]
+
+  @@index([professionalId, isActive])
+  @@index([category, isActive])
+  @@index([basePrice])
+}
+
+model ServiceRequest {
+  id              String        @id @default(cuid())
+  clientId        String
+  client          ClientProfile @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  category        ServiceCategory
+  title           String
+  description     String        @db.Text
+  processes       WeldProcess[]
+  materials       String[]
+  positions       WeldPosition[]
+  thicknessMin    Float?
+  thicknessMax    Float?
+  diameterMin     Float?
+  diameterMax     Float?
+  quantity        Int?
+  unit            String?
+  address         Json
+  isRemote        Boolean       @default(false)
+  travelRequired  Boolean       @default(false)
+  budgetMin       Decimal?      @db.Decimal(10, 2)
+  budgetMax       Decimal?      @db.Decimal(10, 2)
+  budgetCurrency  String        @default("BRL")
+  urgency         RequestUrgency @default(NORMAL)
+  startDate       DateTime?
+  endDate         DateTime?
+  durationDays    Int?
+  requiredCerts   CertType[]
+  requiredDocs    DocumentType[]
+  weldStandards   String[]
+  inspectionReq   Boolean       @default(false)
+  ndtRequired     Boolean       @default(false)
+  status          RequestStatus @default(DRAFT)
+  matchedPros     String[]
+  awardedProId    String?
+  awardedAt       DateTime?
+  coinsSpent      Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  publishedAt     DateTime?
+  completedAt     DateTime?
+
+  quotes          Quote[]
+  messages        Message[]
+  documents       RequestDocument[]
+  timeline        TimelineEvent[]
+  review          Review?
+
+  @@index([clientId, status])
+  @@index([category, status, publishedAt])
+  @@index([status, urgency])
+  @@index([awardedProId])
+}
+
+model Quote {
+  id            String   @id @default(cuid())
+  requestId     String
+  request       ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional  ProfessionalProfile @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  price         Decimal  @db.Decimal(10, 2)
+  priceUnit     PriceUnit
+  durationDays  Int
+  startDate     DateTime?
+  endDate       DateTime?
+  proposal      String   @db.Text
+  includesItems String[]
+  excludesItems String[]
+  warrantyDays  Int      @default(90)
+  status        QuoteStatus @default(SENT)
+  coinsCost     Int      @default(1)
+  viewedAt      DateTime?
+  respondedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([requestId, professionalId])
+  @@index([professionalId, status])
+  @@index([status, createdAt])
+}
+
+// ===== COMMUNICATION =====
+model Message {
+  id          String @id @default(cuid())
+  requestId   String
+  request     ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  senderId    String
+  senderRole  UserRole
+  content     String  @db.Text
+  type        MessageType @default(TEXT)
+  attachments Json?
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([requestId, createdAt])
+  @@index([senderId])
+}
+
+model TimelineEvent {
+  id          String @id @default(cuid())
+  requestId   String
+  request     ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  type        TimelineType
+  title       String
+  description String?
+  metadata    Json?
+  actorId     String?
+  actorRole   UserRole?
+  createdAt   DateTime @default(now())
+
+  @@index([requestId, createdAt])
+}
+
+// ===== REVIEWS =====
+model Review {
+  id                String @id @default(cuid())
+  requestId         String @unique
+  request           ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  clientId          String
+  client            ClientProfile @relation("ClientReviews", fields: [clientId], references: [id], onDelete: Cascade)
+  professionalId    String
+  professional      ProfessionalProfile @relation("ProfessionalReviews", fields: [professionalId], references: [id], onDelete: Cascade)
+  overallScore      Int
+  technicalScore    Int
+  communicationScore Int
+  punctualityScore  Int
+  safetyScore       Int
+  cleanupScore      Int
+  comment           String? @db.Text
+  wouldRecommend    Boolean @default(true)
+  wouldHireAgain    Boolean @default(true)
+  professionalResponse String? @db.Text
+  respondedAt       DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([professionalId, overallScore])
+  @@index([clientId])
+}
+
+// ===== FINANCE - COINS =====
+model Wallet {
+  id            String @id @default(cuid())
+  userId        String @unique
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance       Int @default(0)
+  frozenBalance Int @default(0)
+  totalEarned   Int @default(0)
+  totalSpent    Int @default(0)
+  updatedAt     DateTime @updatedAt
+
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id              String @id @default(cuid())
+  walletId        String
+  wallet          Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  type            TransactionType
+  amount          Int
+  balanceAfter    Int
+  status          TransactionStatus @default(PENDING)
+  description     String
+  referenceId     String?
+  referenceType   String?
+  metadata        Json?
+  gateway         String?
+  gatewayId       String?
+  gatewayFee      Int?
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+
+  @@index([walletId, createdAt])
+  @@index([referenceId, referenceType])
+  @@index([gateway, gatewayId])
+}
+
+model Payout {
+  id            String @id @default(cuid())
+  professionalId String
+  professional  ProfessionalProfile @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  amount        Int
+  coinsAmount   Int
+  bankAccount   Json
+  status        PayoutStatus @default(REQUESTED)
+  requestedAt   DateTime @default(now())
+  processedAt   DateTime?
+  completedAt   DateTime?
+  failureReason String?
+  transactionId String? @unique
+
+  @@index([professionalId, status])
+  @@index([requestedAt])
+}
+
+// ===== NOTIFICATIONS =====
+model NotificationPrefs {
+  id              String @id @default(cuid())
+  userId          String @unique
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emailEnabled    Boolean @default(true)
+  smsEnabled      Boolean @default(true)
+  pushEnabled     Boolean @default(true)
+  whatsappEnabled Boolean @default(false)
+  newRequest      Boolean @default(true)
+  newQuote        Boolean @default(true)
+  quoteAccepted   Boolean @default(true)
+  messages        Boolean @default(true)
+  jobUpdates      Boolean @default(true)
+  payments        Boolean @default(true)
+  reviews         Boolean @default(true)
+  marketing       Boolean @default(false)
+  weeklyDigest    Boolean @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model PushToken {
+  id        String @id @default(cuid())
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String @unique
+  platform  String
+  deviceId  String?
+  active    Boolean @default(true)
+  createdAt DateTime @default(now())
+  lastUsed  DateTime?
+
+  @@index([userId, active])
+}
+
+// ===== DOCUMENTS =====
+model RequestDocument {
+  id        String @id @default(cuid())
+  requestId String
+  request   ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  type      DocumentType
+  fileUrl   String
+  fileName  String
+  mimeType  String
+  size      Int
+  uploadedBy String
+  uploadedByRole UserRole
+  createdAt DateTime @default(now())
+
+  @@index([requestId, type])
+}
+
+// ===== INVITATIONS =====
+model Invitation {
+  id          String @id @default(cuid())
+  inviterId   String
+  inviter     User @relation("InviterInvitations", fields: [inviterId], references: [id], onDelete: Cascade)
+  inviteeEmail String?
+  inviteePhone String?
+  inviteeRole UserRole @default(PROFESSIONAL)
+  code        String @unique
+  status      InvitationStatus @default(PENDING)
+  rewardCoins Int @default(50)
+  rewardedAt  DateTime?
+  createdAt   DateTime @default(now())
+  acceptedAt  DateTime?
+
+  @@index([inviteeEmail, status])
+  @@index([inviteePhone, status])
+  @@index([code])
+}

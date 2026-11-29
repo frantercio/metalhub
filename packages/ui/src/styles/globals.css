@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 24 95% 53%;
+    --radius: 1rem;
+
+    /* Brand colors */
+    --brand-50: 24 100% 97%;
+    --brand-100: 24 100% 93%;
+    --brand-200: 24 95% 87%;
+    --brand-300: 24 95% 78%;
+    --brand-400: 24 95% 68%;
+    --brand-500: 24 95% 53%;
+    --brand-600: 24 95% 48%;
+    --brand-700: 24 95% 38%;
+    --brand-800: 24 95% 30%;
+    --brand-900: 24 95% 22%;
+
+    /* Surface colors */
+    --surface-50: 210 40% 98%;
+    --surface-100: 210 40% 96%;
+    --surface-200: 214.3 31.8% 91.4%;
+    --surface-300: 213.3 27.2% 84.1%;
+    --surface-400: 215.4 16.3% 56.9%;
+    --surface-500: 215.4 16.3% 46.9%;
+    --surface-600: 215.4 16.3% 36.9%;
+    --surface-700: 215.4 16.3% 26.9%;
+    --surface-800: 215.4 16.3% 16.9%;
+    --surface-900: 222.2 84% 4.9%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 24 95% 53%;
+
+    --surface-50: 222.2 84% 4.9%;
+    --surface-100: 217.2 32.6% 17.5%;
+    --surface-200: 217.2 32.6% 17.5%;
+    --surface-300: 215 20.2% 25%;
+    --surface-400: 215.4 16.3% 36.9%;
+    --surface-500: 215.4 16.3% 46.9%;
+    --surface-600: 215.4 16.3% 56.9%;
+    --surface-700: 213.3 27.2% 84.1%;
+    --surface-800: 214.3 31.8% 91.4%;
+    --surface-900: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-surface-200;
+  }
+  body {
+    @apply bg-surface-50 text-surface-900;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-black tracking-tight text-surface-900;
+  }
+
+  .section-subtitle {
+    @apply mt-2 text-lg text-surface-500;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-500 via-orange-500 to-amber-600 text-white hover:from-brand-600 hover:to-orange-600 shadow-lg shadow-brand-500/25;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-surface-900 border-2 border-surface-200 hover:bg-surface-50 hover:border-brand-300;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-surface-300 text-surface-700 hover:bg-surface-50 hover:border-brand-300;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border-2 border-surface-200 bg-surface-50/80 px-4 py-3.5 text-sm font-bold text-surface-900 placeholder:text-surface-400 transition-all focus:bg-white focus:border-brand-500 focus:outline-none shadow-xs;
+  }
+
+  .label {
+    @apply block text-[10px] font-black uppercase tracking-widest text-surface-400 mb-2;
+  }
+
+  .card {
+    @apply rounded-[2rem] border border-surface-200/80 bg-white shadow-sm;
+  }
+}
